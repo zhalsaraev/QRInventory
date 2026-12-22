@@ -85,8 +85,14 @@ class InventoryViewModel(application: Application) : AndroidViewModel(applicatio
     private val scanHistoryMap = mutableMapOf<String, Long>()
 
     fun onScan(raw: String) {
-        val code = raw.trim()
+        val code = raw
+            .replace("\u001D", " ")
+            .replace("\r\n", " ")
+            .replace("\n", " ")
+            .replace("\r", " ")
+            .trim()
         if (code.isEmpty()) return
+
 
         val now = System.currentTimeMillis()
         scanHistoryMap.entries.removeIf { now - it.value > 3000L }

@@ -124,6 +124,7 @@ fun ScannerPreview(
         val options = BarcodeScannerOptions.Builder()
             .setBarcodeFormats(
                 Barcode.FORMAT_QR_CODE,
+                Barcode.FORMAT_DATA_MATRIX,
                 Barcode.FORMAT_EAN_13,
                 Barcode.FORMAT_EAN_8,
                 Barcode.FORMAT_CODE_128,
